@@ -1,0 +1,385 @@
+body {
+    background-color: #ffcccc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    transition: opacity 1s ease-in-out;
+    overflow: hidden;
+}
+
+.contenido {
+    transition: opacity 1s ease-in-out;
+}
+
+.mensaje {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b0000;
+}
+
+.sobre {
+    width: 150px;
+    height: 100px;
+    background-color: #ff6666;
+    position: relative;
+    margin: 20px auto;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #cc4444;
+    clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+}
+
+.mensaje2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8b0000;
+    margin-top: 10px;
+}
+
+.boton {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ff6666;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #cc4444;
+}
+
+.mensaje-final, .mensaje-abrazo {
+    display: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: #8b0000;
+    text-align: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.emote, .emote-bubu {
+    display: none;
+    margin-top: 20px;
+}
+
+.mensaje-perdon {
+    display: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b0000;
+    margin-top: 20px;
+}
+
+/* Estilos para el contenedor final con gifs a los costados */
+.contenedor-final {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gif-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: correr 1s infinite;
+}
+
+.gif-izquierda {
+    animation: correrIzquierda 0.8s infinite;
+}
+
+.gif-derecha {
+    animation: correrDerecha 0.8s infinite;
+}
+
+@keyframes correrIzquierda {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-15px);
+    }
+}
+
+@keyframes correrDerecha {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(15px);
+    }
+}
+
+.bubu-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: fadeInPoema 1s ease-in-out;
+}
+
+.bubu-section img {
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+}
+
+.texto-tarado {
+    font-size: 18px;
+    color: #8b0000;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Estilos para los globos en forma de corazón */
+#balloons-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Estilos de los corazones (emojis) */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.9;
+}
+
+/* Animación de los corazones subiendo */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Estilos para el poema */
+.poema {
+    max-width: 700px;
+    padding: 40px 30px;
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.3) 0%, rgba(255, 105, 180, 0.2) 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(10px);
+    animation: fadeInPoema 1s ease-in-out;
+}
+
+.titulo-poema {
+    font-size: 32px;
+    color: #c41e3a;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 2px;
+}
+
+.estrofa {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid rgba(197, 30, 58, 0.2);
+}
+
+.estrofa:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.estrofa p {
+    font-size: 18px;
+    color: #8b0000;
+    line-height: 1.8;
+    margin: 10px 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+@keyframes fadeInPoema {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para la sección izquierda con botón */
+.seccion-izquierda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.boton-siguiente {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+.boton-siguiente:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+}
+
+.boton-siguiente:active {
+    transform: translateY(0);
+}
+
+/* Pantalla de la propuesta de novia */
+.pantalla-novia {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe0ec 100%);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.pantalla-novia.activa {
+    display: flex;
+    opacity: 1;
+}
+
+.contenedor-novia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: fadeInPoema 1s ease-in-out;
+}
+
+.boton-no-container {
+    position: fixed;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 101;
+}
+
+.boton-si-container {
+    position: fixed;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 101;
+}
+
+.gif-novia {
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
+    animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.mensaje-novia-box {
+    background: rgba(255, 192, 203, 0.6);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(10px);
+    max-width: 600px;
+}
+
+.texto-novia {
+    font-size: 24px;
+    color: #8b0000;
+    font-weight: bold;
+    line-height: 1.6;
+    margin: 0;
+    text-align: center;
+}
+
+.boton-respuesta {
+    padding: 25px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.boton-no {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+}
+
+.boton-no:hover {
+    transform: scale(0.85);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+.boton-si {
+    background: linear-gradient(135deg, #51cf66 0%, #2b9e4a 100%);
+    color: white;
+}
+
+.boton-si:hover {
+    transform: scale(1.2);
+    box-shadow: 0 8px 30px rgba(81, 207, 102, 0.6);
+}
+
+.boton-si:active {
+    transform: scale(1.15);
+}
+
+.boton-no:active {
+    transform: scale(0.8);
+}
